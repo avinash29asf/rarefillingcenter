@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services - R.A Refilling Center | Printer Refilling, Servicing & Repairing Pune</title>
+<meta name="description" content="Professional printer refilling, servicing and repairing services in Pune. Laser-Jet, Toner, Ink Cartridge specialists.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="R.A Refilling Center" class="logo-img"></a>
+    </div>
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" class="active">Services</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle Theme">&#9790;</button>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<section class="hero" style="min-height:50vh;padding:140px 5% 80px;">
+    <div class="hero-content">
+        <h1>Our <span>Services</span></h1>
+        <p>Comprehensive printer solutions for all your needs.</p>
+    </div>
+</section>
+
+<section class="services">
+    <div class="service-grid">
+        <div class="service-card">
+            <img src="service1.svg" alt="Printer Refilling" class="card-img" onerror="this.style.display='none'">
+            <div class="icon">&#128266;</div>
+            <h3>Printer Refilling</h3>
+            <p>Professional ink and toner cartridge refilling for all printer types. We use high-quality ink and toner for best results.</p>
+        </div>
+        <div class="service-card">
+            <img src="service2.svg" alt="Printer Servicing" class="card-img" onerror="this.style.display='none'">
+            <div class="icon">&#128295;</div>
+            <h3>Printer Servicing</h3>
+            <p>Complete servicing and maintenance for laser and inkjet printers to keep them running smoothly.</p>
+        </div>
+        <div class="service-card">
+            <img src="service3.svg" alt="Printer Repairing" class="card-img" onerror="this.style.display='none'">
+            <div class="icon">&#128736;</div>
+            <h3>Printer Repairing</h3>
+            <p>Expert repair services for all types of printers and related equipment. Quick diagnosis and fixing.</p>
+        </div>
+        <div class="service-card">
+            <img src="service4.svg" alt="New & Old Cartridges" class="card-img" onerror="this.style.display='none'">
+            <div class="icon">&#128230;</div>
+            <h3>New & Old Cartridges</h3>
+            <p>Sales of brand new and refurbished cartridges at competitive prices. Quality guaranteed.</p>
+        </div>
+        <div class="service-card">
+            <img src="service5.svg" alt="Laser-Jet Service" class="card-img" onerror="this.style.display='none'">
+            <div class="icon">&#128187;</div>
+            <h3>Laser-Jet Service</h3>
+            <p>Specialist laser jet & toner refilling and maintenance services for all laser printer models.</p>
+        </div>
+        <div class="service-card">
+            <img src="service6.svg" alt="Ink Jet Service" class="card-img" onerror="this.style.display='none'">
+            <div class="icon">&#128424;</div>
+            <h3>Ink Jet Service</h3>
+            <p>Complete ink jet cartridge refilling and printer maintenance services at affordable rates.</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-title">
+        <h2>Brands We <span>Service</span></h2>
+    </div>
+    <div class="brands-grid">
+        <div class="brand-item">HP Printers</div>
+        <div class="brand-item">Canon Printers</div>
+        <div class="brand-item">Brother Printers</div>
+        <div class="brand-item">Xerox Printers</div>
+        <div class="brand-item">Epson Printers</div>
+        <div class="brand-item">All Other Brands</div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Book a Service</h2>
+    <p>Call 9657069070 or visit our shop for professional printer services.</p>
+    <a href="contact.html" class="btn">Contact Now</a>
+</section>
+
+<footer>
+    <p class="brand">R.A Refilling Center</p>
+    <p>&#128222; 9657069070 | 9881088867</p>
+    <p>Sr. No. 508-B, Shop No. 2, "Hirasadan", Mehunpura, Shaniwar Peth, Pune - 30</p>
+    <p>&copy; R.A Refilling Center &mdash; Jay Swami Narayana</p>
+</footer>
+
+<a href="https://wa.me/919657069070" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">&#128242;</a>
+
+<script>
+function toggleMenu(){
+    var nav = document.getElementById('navMenu');
+    var btn = document.querySelector('.menu-toggle');
+    nav.classList.toggle('active');
+    btn.classList.toggle('active');
+}
+document.querySelectorAll('#navMenu a').forEach(function(l){
+    l.addEventListener('click',function(){
+        document.getElementById('navMenu').classList.remove('active');
+        document.querySelector('.menu-toggle').classList.remove('active');
+    });
+});
+function toggleTheme(){
+    var html = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    if(html.getAttribute('data-theme')==='dark'){
+        html.removeAttribute('data-theme');
+        btn.innerHTML='&#9790;';
+        localStorage.setItem('theme','light');
+    }else{
+        html.setAttribute('data-theme','dark');
+        btn.innerHTML='&#9728;';
+        localStorage.setItem('theme','dark');
+    }
+}
+(function(){
+    var saved=localStorage.getItem('theme');
+    if(saved==='dark'){
+        document.documentElement.setAttribute('data-theme','dark');
+        document.getElementById('themeBtn').innerHTML='&#9728;';
+    }
+})();
+</script>
+</body>
+</html>

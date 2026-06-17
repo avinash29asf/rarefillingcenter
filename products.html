@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - R.A Refilling Center | New & Old Cartridges, Toners Pune</title>
+<meta name="description" content="Browse our products - New and old printer cartridges, toners, ink cartridges and printer accessories in Pune.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="R.A Refilling Center" class="logo-img"></a>
+    </div>
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle Theme">&#9790;</button>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<section class="hero" style="min-height:50vh;padding:140px 5% 80px;">
+    <div class="hero-content">
+        <h1>Our <span>Products</span></h1>
+        <p>High-quality printer cartridges, toners & accessories.</p>
+    </div>
+</section>
+
+<section>
+    <div class="section-title">
+        <h2>What We <span>Sell</span></h2>
+        <p>Quality products at competitive prices</p>
+    </div>
+
+    <div class="service-grid">
+        <div class="service-card">
+            <div class="icon">&#128230;</div>
+            <h3>New Cartridges</h3>
+            <p>Brand new original and compatible printer cartridges for all major brands at best prices.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">&#128260;</div>
+            <h3>Old / Refurbished Cartridges</h3>
+            <p>Quality-tested refurbished cartridges at affordable rates. Save money while printing.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">&#128187;</div>
+            <h3>Toner Cartridges</h3>
+            <p>Laser printer toner cartridges for HP, Canon, Brother, Xerox and all brands.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">&#128424;</div>
+            <h3>Ink Cartridges</h3>
+            <p>Inkjet printer cartridges - black and color options available for all models.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">&#128295;</div>
+            <h3>Printer Parts</h3>
+            <p>Printer spare parts including drum units, fusers, rollers and other components.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">&#128196;</div>
+            <h3>Printer Paper & Supplies</h3>
+            <p>High-quality printing paper, photo paper and other printing supplies.</p>
+        </div>
+    </div>
+</section>
+
+<section class="services">
+    <div class="section-title">
+        <h2>Popular <span>Brands</span></h2>
+        <p>We stock cartridges for all these brands</p>
+    </div>
+    <div class="brands-grid">
+        <div class="brand-item">HP</div>
+        <div class="brand-item">Canon</div>
+        <div class="brand-item">Brother</div>
+        <div class="brand-item">Xerox</div>
+        <div class="brand-item">Epson</div>
+        <div class="brand-item">Samsung</div>
+        <div class="brand-item">Panasonic</div>
+        <div class="brand-item">Ricoh</div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Want to Check Availability?</h2>
+    <p>Call us at 9657069070 to inquire about any product. We'll help you find the right cartridge.</p>
+    <a href="contact.html" class="btn">Contact Now</a>
+</section>
+
+<footer>
+    <p class="brand">R.A Refilling Center</p>
+    <p>&#128222; 9657069070 | 9881088867</p>
+    <p>Sr. No. 508-B, Shop No. 2, "Hirasadan", Mehunpura, Shaniwar Peth, Pune - 30</p>
+    <p>&copy; R.A Refilling Center &mdash; Jay Swami Narayana</p>
+</footer>
+
+<a href="https://wa.me/919657069070" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">&#128242;</a>
+
+<script>
+function toggleMenu(){
+    var nav = document.getElementById('navMenu');
+    var btn = document.querySelector('.menu-toggle');
+    nav.classList.toggle('active');
+    btn.classList.toggle('active');
+}
+document.querySelectorAll('#navMenu a').forEach(function(l){
+    l.addEventListener('click',function(){
+        document.getElementById('navMenu').classList.remove('active');
+        document.querySelector('.menu-toggle').classList.remove('active');
+    });
+});
+function toggleTheme(){
+    var html = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    if(html.getAttribute('data-theme')==='dark'){
+        html.removeAttribute('data-theme');
+        btn.innerHTML='&#9790;';
+        localStorage.setItem('theme','light');
+    }else{
+        html.setAttribute('data-theme','dark');
+        btn.innerHTML='&#9728;';
+        localStorage.setItem('theme','dark');
+    }
+}
+(function(){
+    var saved=localStorage.getItem('theme');
+    if(saved==='dark'){
+        document.documentElement.setAttribute('data-theme','dark');
+        document.getElementById('themeBtn').innerHTML='&#9728;';
+    }
+})();
+</script>
+</body>
+</html>

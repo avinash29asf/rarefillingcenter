@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - R.A Refilling Center | Printer Services Pune</title>
+<meta name="description" content="Learn about R.A Refilling Center - Professional printer refilling, servicing and repairing in Pune.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="index.html"><img src="logo.png" alt="R.A Refilling Center" class="logo-img"></a>
+    </div>
+    <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="services.html">Services</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;">
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle Theme">&#9790;</button>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<section class="hero" style="min-height:50vh;padding:140px 5% 80px;">
+    <div class="hero-content">
+        <h1>About <span>Us</span></h1>
+        <p>R.A Refilling Center &mdash; your trusted printer service partner in Pune.</p>
+    </div>
+</section>
+
+<section>
+    <div class="about-preview">
+        <div class="section-title">
+            <h2>Who We <span>Are</span></h2>
+        </div>
+        <p>
+            <strong>R.A Refilling Center</strong> is a professional printer refilling, servicing and repairing center
+            located in Pune. We specialize in laser jet & toner refilling, ink jet cartridges refilling,
+            and sales of new and old cartridges.
+        </p>
+        <br><br>
+        <p>
+            With years of experience and a commitment to <strong>100% quality</strong>, we serve both
+            residential and commercial clients. Our team understands the importance of a working printer
+            and ensures fast, reliable service every time.
+        </p>
+        <br><br>
+        <p>
+            We support all major brands including HP, Canon, Brother, Xerox, Epson, and more.
+            Whether you need a simple cartridge refill or a complete printer repair, we've got you covered.
+        </p>
+    </div>
+</section>
+
+<section class="services">
+    <div class="section-title">
+        <h2>Why Choose <span>Us</span></h2>
+    </div>
+    <div class="service-grid" style="max-width:800px;">
+        <div class="service-card">
+            <div class="icon">&#9989;</div>
+            <h3>100% Quality</h3>
+            <p>We guarantee quality in every service we provide.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">&#128176;</div>
+            <h3>Best Prices</h3>
+            <p>Competitive pricing on all services and products.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">&#128666;</div>
+            <h3>Fast Service</h3>
+            <p>Quick turnaround time on all repairs and refills.</p>
+        </div>
+        <div class="service-card">
+            <div class="icon">&#128222;</div>
+            <h3>Expert Team</h3>
+            <p>Skilled professionals with years of experience.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Get in Touch</h2>
+    <p>Call us at 9657069070 or visit our shop for all printer needs.</p>
+    <a href="contact.html" class="btn">Contact Us</a>
+</section>
+
+<footer>
+    <p class="brand">R.A Refilling Center</p>
+    <p>&#128222; 9657069070 | 9881088867</p>
+    <p>Sr. No. 508-B, Shop No. 2, "Hirasadan", Mehunpura, Shaniwar Peth, Pune - 30</p>
+    <p>&copy; R.A Refilling Center &mdash; Jay Swami Narayana</p>
+</footer>
+
+<a href="https://wa.me/919657069070" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">&#128242;</a>
+
+<script>
+function toggleMenu(){
+    var nav = document.getElementById('navMenu');
+    var btn = document.querySelector('.menu-toggle');
+    nav.classList.toggle('active');
+    btn.classList.toggle('active');
+}
+document.querySelectorAll('#navMenu a').forEach(function(l){
+    l.addEventListener('click',function(){
+        document.getElementById('navMenu').classList.remove('active');
+        document.querySelector('.menu-toggle').classList.remove('active');
+    });
+});
+function toggleTheme(){
+    var html = document.documentElement;
+    var btn = document.getElementById('themeBtn');
+    if(html.getAttribute('data-theme')==='dark'){
+        html.removeAttribute('data-theme');
+        btn.innerHTML='&#9790;';
+        localStorage.setItem('theme','light');
+    }else{
+        html.setAttribute('data-theme','dark');
+        btn.innerHTML='&#9728;';
+        localStorage.setItem('theme','dark');
+    }
+}
+(function(){
+    var saved=localStorage.getItem('theme');
+    if(saved==='dark'){
+        document.documentElement.setAttribute('data-theme','dark');
+        document.getElementById('themeBtn').innerHTML='&#9728;';
+    }
+})();
+</script>
+</body>
+</html>
